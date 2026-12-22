@@ -1,0 +1,47 @@
+# Entornos y artefactos generados
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+.cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Claves, secretos y configuración de máquina
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*secret*
+*token*
+Configuracion/programas.json
+Configuracion/*local*.json
+
+# Datos de usuario y copias de seguridad
+Copias_Seguridad/
+Datos/
+Datos_Prueba/
+Archivos/
+Fotos/
+Proyectos/
+Backups/
+*.sqlite
+*.sqlite3
+*.db
+*.xlsx
+*.xls
+*.xlsm
+
+# Binarios descargados y paquetes de distribución
+*.exe
+*.msi
+*.rar
+*.zip
