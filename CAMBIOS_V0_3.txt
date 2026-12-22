@@ -1,0 +1,13 @@
+HISTÓRICO: Esta función fue reemplazada en V0.3.1 por el explorador integrado,
+tras un bloqueo al abrir el selector nativo en Windows.
+
+Suite de Programas B V0.3 - Explorador de Windows
+
+- Añadido botón Buscar... al diálogo Vincular/Cambiar ruta.
+- Abre un selector nativo de archivos de Windows (.exe,.bat,.cmd,.lnk,.py,.html,.htm).
+- El programa seleccionado solo se vincula después de Guardar ruta.
+- Cancelar no altera la configuración anterior.
+- Se conserva la entrada manual de rutas como alternativa.
+- La interfaz general, las seis tarjetas, la barra lateral y el diseño compacto de V0.2 no cambian.
+- No requiere paquetes adicionales (continúa usando Node.js de tu equipo).
+- La prueba del selector nativo en Windows queda pendiente.

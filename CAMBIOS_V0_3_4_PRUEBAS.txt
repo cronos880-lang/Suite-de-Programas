@@ -1,0 +1,16 @@
+SUITE DE PROGRAMAS — OPCIÓN B — V0.3.4 PRUEBAS
+Fecha: 11/11/2026
+
+CAMBIOS RESPECTO A V0.3.3
+1. Añadida al catálogo la séptima aplicación: Iconos V0.1.5 oficial (id: iconos).
+2. Actualizado el contador fijo a siete programas y la numeración visible a V0.3.4.
+3. Conservados todos los demás módulos, sus identificadores, interfaz, flujo de rutas y arranque.
+4. Sin cambios en motor Iconos, sin binarios de Iconos integrados y sin iconos de muestra.
+
+IMPORTANTE
+Esta V0.3.4 es DE PRUEBAS, no oficial. No sustituye la V0.3.3 estable.
+Conservar siempre Configuracion/programas.json; los vínculos existentes no se alteran al leer la configuración.
+Para usarla en una carpeta nueva con tus vínculos: copia Configuracion/programas.json de tu Suite anterior (con la Suite cerrada) a la nueva Configuracion antes de arrancarla. NO elimines el original.
+Vincula Iconos al Iconos.exe de su instalación independiente: normalmente %LOCALAPPDATA%\Programs\Iconos\Iconos.exe.
+Nunca selecciones Iconos_Setup_V0.1.5.exe; es el instalador, no el programa.
+La prueba de lanzamiento real solo puede completarse en Windows.

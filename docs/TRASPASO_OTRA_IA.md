@@ -1,40 +1,53 @@
-# Traspaso de Suite de Programas B a otra IA
+# Traspaso para otra IA — Suite de Programas B
 
-## Contexto esencial
+## Tu misión y el programa correcto
 
-Trabaja en el repositorio **`cronos880-lang/Suite-de-Programas`**. El programa de interés es **Suite de Programas B** (NO la antigua Suite CAD).
+Este repositorio es **`cronos880-lang/Suite-de-Programas`**. Trabaja sobre **Suite de Programas B V0.3.4**, **no** sobre la antigua Suite CAD V0.4. La V0.3.4 se empaquetó con la palabra «PRUEBAS», pero fue **aprobada posteriormente por el propietario el 11/11/2026**. Conservar V0.3.3 como referencia histórica.
 
-La referencia oficial es **V0.3.4**, aprobada por el propietario el **11/11/2026** en Windows; conservar la V0.3.3. V0.3.4 integró Iconos V0.1.5 como séptima aplicación. El programa es un **lanzador gráfico modular** para programas Windows independientes, que deben arrancar únicamente cuando se seleccionan. Según el historial, utiliza un lanzador local Node.js y rutas descritas en `Configuracion/programas.json`. **Verificarlo con los archivos originales, no tomarlo como código inspeccionado.**
+**Código fuente original publicado:** `servidor.js`, `INICIAR_SUITE_B.bat`, `Interfaz/index.html`, `Interfaz/app.js`, `Interfaz/styles.css`, `Configuracion/LEEME.txt`, seis ficheros `CAMBIOS_*.txt`, `LEEME_PRIMERO.txt` y `PRUEBAS_Y_LIMITES.txt`. No se han editado los originales. El ZIP original histórico se conserva bajo `Versiones_historicas/`.
 
-Las siete entradas históricas son: Visor/Conversor STL→STEP; Vectorizador; RC Bodywork; Contabilidad Casa; Recambios; Electrical Work; Iconos.
+## Qué hace exactamente
 
-## Situación de los archivos
+- Lanzador web **local**, con **Node.js nativo** (sin npm), en `127.0.0.1` y puerto efímero.
+- Muestra siete tarjetas con nombre y etiqueta de versión fija: `visor`, `vector`, `rc`, `conta`, `recambios`, `electrical`, `iconos`.
+- Guarda rutas de sus ejecutables/lanzadores en `Configuracion/programas.json`, creado al vincular, **no versionado**.
+- **No inicia ningún programa por adelantado**. Abre bajo demanda desde `POST /api/abrir` con PowerShell Windows.
+- Integra buscador de carpetas **dentro de la interfaz**, sin selector nativo de Windows (se sustituyó en V0.3.1 por bloqueo).
+- Mantiene la Suite abierta detrás del programa, sin minimizarla (V0.3.3). El comportamiento de foco depende de las aplicaciones y Windows.
+- Cierra únicamente el menú al pulsar «Salir del menú»; deja las herramientas independientes abiertas.
 
-**MUY IMPORTANTE:** en la creación de esta documentación no se pudo recuperar el archivo histórico `Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA(1).zip`, compartido en otro chat. Por ello, **el código fuente original de la Suite B no se ha subido aún a este repositorio**. Los archivos que sí hay son documentación de traspaso.
+## Primera lectura obligatoria
 
-La antigua Suite CAD V0.4 puede estar disponible en otros historiales, pero **es un programa distinto** y no debe publicarse como Suite B V0.3.4.
+1. `AGENTS.md` — seguridad, límites y procedimiento de desarrollo.
+2. `README.md` — requisitos y arranque Windows.
+3. `docs/INFORME_TECNICO_SUITE_B.md` — arquitectura y pruebas realizadas, estado y pendientes.
+4. `servidor.js` — catálogo, configuración, seguridad HTTP, rutas REST y lanzamiento PowerShell.
+5. `Interfaz/app.js`, `index.html`, `styles.css` — selección, diálogo, explorador, interfaz y foco.
+6. `CAMBIOS_*.txt`, `LEEME_PRIMERO.txt` — decisiones históricas y compatibilidad.
 
-## Tarea al recibir el ZIP original
+## Reglas críticas
 
-1. Verificar SHA-256, integridad ZIP, listado de archivos y `AGENTS.md` si existe.
-2. Revisar código, configuración `Configuracion/programas.json`, lanzadores, dependencias, recursos UI y licencias.
-3. Distinguir archivos propios de código, instaladores, dependencias externas, configuraciones de equipo, datos reales y copias de seguridad.
-4. Subir **el código original de Suite B V0.3.4 y recursos redistribuibles seguros** al repositorio, sin sobrescribir trabajo ni crear versiones inventadas.
-5. Preparar una configuración de ejemplo **basada en las claves reales**, dejando rutas locales fuera del repositorio.
-6. Identificar con exactitud cómo instalar, ejecutar, actualizar y recuperar el programa en Windows, y actualizar README e informe.
-7. Ejecutar pruebas automáticas posibles; solicitar o esperar pruebas del propietario en su Windows para validar comportamiento real (no declararlas efectuadas sin evidencia).
-8. Confirmar al propietario commit/rama, archivos publicados, exclusiones por privacidad y pendientes de prueba.
+- **Nunca cambiar los motores de las siete herramientas** al trabajar solo en el lanzador.
+- **Nunca subir a GitHub** `Configuracion/programas.json`, datos de Contabilidad, proyectos, imágenes privadas, inventarios, claves, entornos locales ni backups.
+- La Suite B **no incluye** los programas externos; solo enlaces de ruta. Sus versiones en tarjetas son **fijas**, no medición de lo instalado.
+- **No iniciar los módulos hasta que el usuario los seleccione.** No cambiar a arranque conjunto por comodidad.
+- Antes de modificar el proyecto, examina el código actual y posibles desarrollos/commits posteriores. Prioriza cambios localizados.
+- **No crear versiones/release/ZIP por cada cambio ni aprobar por cuenta propia.** Solo el propietario decide versiones oficiales.
+- Commits y push ordinarios del encargo están autorizados en la rama de trabajo, **sin force-push**, borrado de historial ni datos privados.
+- Verifica compatibilidad Windows y pruebas de regresión, preserva V0.3.4 recuperable y documenta lo no probado.
+- Valora ArtCraft/REA/Godot/Rust solo cuando aporten valor real, y verifica conexión/licencias antes de usarlos.
 
-## Principios de ingeniería y control
+## Ejecución y pruebas mínimas
 
-- No modificar motores de programas aprobados.
-- Actualizar los módulos de manera independiente.
-- Mantener arranque diferido y separación entre UI de Suite y ejecutables de cada módulo.
-- No borrar datos o historial, ni hacer force-push.
-- No incorporar dependencias ni hacer cambios de arquitectura sensibles sin consultar.
-- Evaluar ArtCraft, REA, Godot, Rust y alternativas en cada encargo técnico según disponibilidad y utilidad; no introducirlas si no aportan valor.
-- Distinguir **última desarrollada, publicada, probada y aprobada**.
-- Las versiones oficiales solo las aprueba el propietario.
-- No generar releases, etiquetas o ZIP en cada push; hacerlo únicamente en entregas solicitadas.
+- Windows 10/11 + Node.js: doble clic en `INICIAR_SUITE_B.bat`. No usa `npm install`.
+- Para sintaxis: `node --check servidor.js` y `node --check Interfaz/app.js`.
+- Para smoke HTTP en Linux o Windows con Python estándar disponible: `python tests/test_smoke.py` (usa Node.js, pruebas sin ejecutar aplicaciones externas).
+- En Windows **real**, comprobar las siete rutas de ejecución, maximización/foco, regreso al menú y preservación de `Configuracion/programas.json`.
 
-El informe completo está en [INFORME_TECNICO_SUITE_B.md](INFORME_TECNICO_SUITE_B.md).
+No confundir pruebas de Linux con las de Windows. Las pruebas de esta publicación superaron 16 comprobaciones HTTP/validación/seguridad. **Chromium no completó la validación visual automática en este entorno.**
+
+## Si el propietario solicita cambios
+
+Antes: comprobar rama y estado GitHub, leer `AGENTS.md`, confirmar requisito, auditar rutas y archivos relevantes. Durante: conservar la base estable, modificar solo lo necesario, evitar nueva dependencia sin permiso, probar y corregir. Después: especificar cambios, pruebas, límites y commit; no declarar versión oficial nueva sin aprobación.
+
+**Informe completo:** [`INFORME_TECNICO_SUITE_B.md`](INFORME_TECNICO_SUITE_B.md).

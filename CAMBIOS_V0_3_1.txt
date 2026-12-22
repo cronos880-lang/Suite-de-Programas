@@ -1,0 +1,14 @@
+SUITE DE PROGRAMAS B V0.3.1 - Corrección del bloqueo en Buscar
+
+- El selector de Windows que se podía quedar oculto se sustituye por un explorador
+  de archivos INTEGRADO en la propia Suite. No ejecuta PowerShell para buscar.
+- Permite navegar por Inicio, Escritorio, Descargas, Documentos, Programas,
+  AppData, discos y carpetas; también introducir la ruta de una carpeta.
+- Solo muestra archivos .exe, .bat, .cmd, .lnk, .py, .html y .htm.
+- Seleccionar un archivo no lo ejecuta ni guarda: hay que pulsar Guardar ruta.
+- Conservar Configuracion/programas.json para mantener las vinculaciones.
+- No cambia el diseño del menú principal ni los motores de las aplicaciones.
+
+PRUEBAS:
+- Servidor y navegación comprobados en este entorno.
+- Se requiere una prueba final del explorador en Windows.

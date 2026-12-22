@@ -1,51 +1,82 @@
 # Suite de Programas B
 
-Aplicación principal de Windows para acceder a las herramientas independientes de la Suite de Programas.
+Lanzador gráfico local para Windows que centraliza **siete herramientas independientes**. Cada aplicación se vincula a su propio ejecutable y **solo se inicia cuando el usuario pulsa «Abrir programa»**. La Suite no incluye ni reescribe los motores de sus herramientas.
 
-> **Estado del repositorio (22/12/2026): documentación inicial publicada. El código fuente de la versión oficial todavía NO se ha incorporado.** No descargar este repositorio suponiendo que contiene una Suite ejecutable.
+**Referencia de producto:** Suite de Programas B **V0.3.4**, aprobada por el propietario el **11/11/2026** tras sus pruebas en Windows. El ZIP de origen conserva «PRUEBAS» en su nombre y en los textos históricos porque fue generado antes de esa aprobación. El repositorio conserva el código original sin cambiarlo ni declarar una versión nueva.
 
-## Versión de referencia
+**No confundir con la antigua Suite CAD V0.4**, una aplicación distinta.
 
-- **Suite de Programas B V0.3.4**: última versión **oficial aprobada** por el propietario el **11/11/2026**, tras sus pruebas en Windows.
-- **V0.3.3**: versión histórica que se debe conservar como recuperable.
-- **Suite CAD V0.4**: proyecto anterior y diferente; **no** es la versión fuente de Suite de Programas B.
-- El archivo histórico identificado para recuperar el código es `Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA(1).zip`, compartido en otro chat del proyecto. **No se ha podido abrir desde la sesión que realizó esta publicación.** La palabra «PRUEBAS» forma parte del nombre del ZIP histórico, pero la aprobación de V0.3.4 se registró después.
+## Requisitos verificados
 
-## ¿Qué hace?
+- Windows 10/11 para ejecutar programas enlazados, abrir el navegador y controlar el foco de sus ventanas.
+- Node.js instalado y accesible como `node.exe`. El original indica Node.js v24 en el equipo de destino; en esta revisión se han superado comprobaciones con Node.js **v22.16.0** en Linux. No requiere paquetes npm.
+- Aplicaciones de destino instaladas por separado.
 
-Lanzador gráfico, modular, de programas instalados de forma independiente. La integración **no debe alterar los motores originales**. Según el historial del proyecto, el lanzador utiliza Node.js, consulta las rutas de las herramientas en `Configuracion/programas.json` y abre los programas **solo cuando se seleccionan**, sin arrancarlos todos al iniciar la Suite. Esta descripción se basa en registros del proyecto, aún **no en una auditoría de código de V0.3.4**.
+## Puesta en marcha en Windows
 
-Las siete herramientas reconocidas en la versión oficial son:
+1. Descarga el código desde GitHub y extrae los archivos manteniendo las carpetas `Interfaz` y `Configuracion`.
+2. Si ya tenías una Suite instalada, guarda previamente **`Configuracion/programas.json`**. No lo reemplaces durante una actualización.
+3. Ejecuta `INICIAR_SUITE_B.bat`. Mantén abierta la consola mientras uses el menú.
+4. El navegador abre el menú local. Si no se abre automáticamente, usa la URL `http://127.0.0.1:PUERTO/` mostrada en la consola; **el puerto cambia en cada inicio**.
+5. En cada tarjeta, pulsa **Vincular** → **Buscar...** → selecciona el `.exe`, `.bat`, `.cmd`, `.lnk`, `.py`, `.html` o `.htm` de la aplicación **independiente** → **Guardar ruta**.
+6. Pulsa **Abrir programa** cuando quieras ejecutarla. No se abren las siete aplicaciones al arrancar la Suite.
 
-1. Visualizador / Conversor STL → STEP
-2. Vectorizador
-3. RC Bodywork
-4. Contabilidad Casa
-5. Recambios
-6. Electrical Work
-7. Iconos (incorporado en V0.3.4 como aplicación independiente; versión V0.1.5)
+Para Iconos el destino es su **`Iconos.exe` instalado**, no `Iconos_Setup_V0.1.5.exe`.
 
-Las versiones instaladas concretas de los seis módulos anteriores a Iconos requieren comprobación sobre la instalación/código real.
+**Configuración local:** `Configuracion/programas.json` se genera al vincular y **no se versiona** en GitHub. Conserva este archivo al actualizar; contiene las rutas del ordenador. La Suite no alberga datos, fotografías ni libros de contabilidad de las aplicaciones.
 
-## Documentación para continuar con otra IA
+## Herramientas del catálogo V0.3.4
 
-- [Informe técnico y estado de recuperación](docs/INFORME_TECNICO_SUITE_B.md)
-- [Documento de traspaso para otra IA](docs/TRASPASO_OTRA_IA.md)
-- [Reglas para agentes y desarrollo](AGENTS.md)
+| ID interno | Aplicación | Texto de versión en el código original |
+| --- | --- | --- |
+| `visor` | Visualizador STL → STEP | V4.0 en Suite · R18 referencia |
+| `vector` | Vectorizador | V2.6 |
+| `rc` | RC Bodywork | V1.12.1 · En desarrollo |
+| `conta` | Contabilidad Casa | V0.3.11 independiente |
+| `recambios` | Recambios | V0.2.6 |
+| `electrical` | Electrical Work | V0.38.3 · Compacto V0.4 en pruebas |
+| `iconos` | Iconos | V0.1.5 · Oficial |
 
-## Repositorios de herramientas relacionados
+**Atención:** la versión mostrada en la tarjeta es un **texto fijo de catálogo**, no una lectura automática de la versión realmente instalada. Verifica cada ruta y ejecutable antes de tomarla como versión real.
 
-- [Vectorizador](https://github.com/cronos880-lang/Vectorizador)
-- [BodyWork](https://github.com/cronos880-lang/BodyWork)
-- [Contabilidad_Casa](https://github.com/cronos880-lang/Contabilidad_Casa)
-- [Recambios](https://github.com/cronos880-lang/Recambios)
-- [Electrical-Work](https://github.com/cronos880-lang/Electrical-Work)
-- [Iconos](https://github.com/cronos880-lang/Iconos)
+## Estructura
 
-Los repositorios de los módulos no equivalen a su incorporación automática a la Suite. Hay que comprobar sus rutas, versiones instaladas y compatibilidad.
+```text
+.
+├── INICIAR_SUITE_B.bat
+├── servidor.js
+├── Interfaz/
+│   ├── index.html
+│   ├── app.js
+│   └── styles.css
+├── Configuracion/
+│   └── LEEME.txt                 # programas.json se genera localmente
+├── CAMBIOS_V0_2.txt
+├── CAMBIOS_V0_3.txt
+├── CAMBIOS_V0_3_1.txt
+├── CAMBIOS_V0_3_2.txt
+├── CAMBIOS_V0_3_3.txt
+├── CAMBIOS_V0_3_4_PRUEBAS.txt
+├── LEEME_PRIMERO.txt
+├── PRUEBAS_Y_LIMITES.txt
+├── AGENTS.md                     # instrucciones para otras IA
+├── docs/                         # informe y traspaso técnico
+└── tests/test_smoke.py           # pruebas de servidor sin Windows
+```
 
-## Publicación y seguridad
+Los archivos originales del ZIP se conservan **sin alterar**. Los documentos GitHub, `.gitignore` y el test se añadieron para facilitar mantenimiento.
 
-No publicar archivos personales de contabilidad, proyectos, imágenes privadas, configuraciones locales, credenciales, entornos virtuales, copias de seguridad ni instaladores de terceros sin verificar su licencia. El código de la Suite B debe incorporarse tras recuperar y revisar el ZIP oficial, **sin reconstruirlo ni sustituirlo por el código de la Suite CAD antigua**.
+## Documentación de traspaso
 
-Este repositorio es público. No se ha generado una nueva versión oficial ni una release.
+- [Informe técnico: arquitectura, seguridad, instalación, versiones y pruebas](docs/INFORME_TECNICO_SUITE_B.md)
+- [Guía de traspaso para otra IA](docs/TRASPASO_OTRA_IA.md)
+- [Instrucciones para agentes](AGENTS.md)
+- [Histórico completo de entrega V0.3.4](Versiones_historicas/Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA.zip)
+
+## Seguridad y estado de pruebas
+
+El servidor escucha solo en `127.0.0.1`, exige `Host` local y token+origen válido en acciones POST; el token cambia en cada inicio. Las rutas que el usuario guarda permiten iniciar archivos locales, por lo que **solo deben vincularse aplicaciones de confianza**. No es una aplicación diseñada para exposición a Internet.
+
+En esta publicación: integridad del ZIP, sintaxis JS y **16 comprobaciones funcionales** de servidor superadas con Node v22.16.0 en Linux; no se ha podido validar la apertura de `.exe` ni el orden de ventanas en el Windows del propietario. El historial de aprobación V0.3.4 se conserva; publicar este código **no equivale a una nueva aprobación**.
+
+No se han incorporado motores, datos ni licencias de terceros. **No se ha determinado una licencia abierta para el código propio**; solicitar autorización del titular antes de reutilizarlo fuera del proyecto.

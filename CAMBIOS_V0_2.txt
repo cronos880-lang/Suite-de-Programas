@@ -1,0 +1,13 @@
+SUITE DE PROGRAMAS — OPCIÓN B V0.2
+
+Cambios de interfaz solicitados:
+- Eliminada cabecera "Centro de herramientas / Mis aplicaciones" y etiqueta Windows.
+- Eliminado aviso "Primera versión del lanzador real".
+- Sustituida portada de gran altura por un resumen compacto de apps y vínculos.
+- Sidebar reducida de 256 px a 218 px (204 px en anchuras medias).
+- Accesos laterales, botones de cada tarjeta, vinculación, apertura y salida conservados.
+- Se ha respetado servidor.js: mismas rutas y protecciones, sin ajustes funcionales.
+
+ATENCIÓN
+- Prueba de apertura real de .exe/.bat en Windows sigue pendiente.
+- La carpeta Configuracion/programas.json almacena las rutas que vincules; consérvala al actualizar.

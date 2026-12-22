@@ -1,146 +1,169 @@
-# Informe técnico de Suite de Programas B
+# Informe técnico — Suite de Programas B V0.3.4
 
-**Fecha:** 22 de diciembre de 2026  
-**Destino:** GitHub, `cronos880-lang/Suite-de-Programas`  
-**Propósito:** traspaso técnico y funcional, suficientemente claro para continuar con otra IA sin confundir proyectos ni estados de versión.
+**Auditoría del ZIP recibido:** 22/12/2026. **Repositorio:** `cronos880-lang/Suite-de-Programas` (`main`).  
+**ZIP de referencia:** `Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA(2).zip`. SHA-256: `e3e374e16521cc36a45585f9a87f3fae6fdfd30947f411cecb738165fe189232`.
 
-## 1. Resumen ejecutivo
+## 1. Identidad, estado y alcance
 
-**Suite de Programas B** es una aplicación principal para Windows que da acceso a un conjunto de programas independientes mediante una interfaz común de selección. Su finalidad es centralizar el arranque y la organización de las herramientas, **no fusionar ni reescribir los motores de sus aplicaciones**. Cada aplicación conserva su desarrollo, entregas, datos y repositorio propios. Según el historial del proyecto, el lanzador es local y usa Node.js; las rutas se gestionan desde `Configuracion/programas.json`.
+Se ha examinado el **ZIP real** de **Suite de Programas B V0.3.4**, no el de la antigua **Suite CAD V0.4**. Su aplicación es un **lanzador local para Windows** con menú gráfico HTML/CSS/JavaScript y un servidor Node.js que abre herramientas independientes. No es un motor CAD ni contiene instalaciones de los siete programas.
 
-**Estado de referencia:** V0.3.4 **oficial**, aprobada por el propietario el **11/11/2026** tras probarla en Windows; la V0.3.3 se conserva como histórica. La V0.3.4 incorporó **Iconos V0.1.5**, séptima herramienta. En registros previos, el archivo de distribución se denomina `Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA(1).zip`. **No confundir el nombre histórico del ZIP con el estado de aprobación posterior**.
+La distribución examinada se denominó **«V0.3.4 PRUEBAS»** cuando se empaquetó el **11/11/2026**. Posteriormente el propietario **aprobó V0.3.4 como versión oficial el 11/11/2026**, según el historial del proyecto, tras probarla en Windows. Es importante preservar **ambos hechos**: documentación original redactada antes de la aprobación y aprobación posterior no reflejada en el ZIP. **V0.3.3 permanece como versión histórica recuperable.**
 
-**Limitación crucial de esta publicación:** el ZIP fuente no está disponible en esta sesión; este repositorio contiene **documentación**, pero **todavía no el código, ejecutables o assets originales de Suite B V0.3.4**. El informe refleja información recogida en el historial y documentos previos, no resultados de una inspección o ejecución de su código durante esta publicación.
+Esta publicación sube el código original y el archivo ZIP histórico; no crea una nueva versión de software, release ni etiqueta.
 
-## 2. Distinción de proyectos
+## 2. Inventario exacto de archivos del ZIP
 
-| Proyecto | Estado de referencia | Función |
-| --- | --- | --- |
-| **Suite de Programas B** | **V0.3.4, oficial, 11/11/2026** | Lanzador principal de siete herramientas independientes. Proyecto al que pertenece **este** repositorio. |
-| **Suite CAD** (anterior) | V0.4 preparada en octubre de 2026 | Desarrollo anterior con Vectorizador, Visor STL→STEP y Contabilidad Casa. **No debe usarse como sustituto del código de Suite B**. |
-| Aplicaciones individuales | Versiones propias | Mantienen código, motor, datos, instalaciones, lanzadores y evolución separados. |
+**14 archivos, 60.462 bytes descomprimidos, ZIP de aproximadamente 25 KB**; ninguno es un motor/instalador de otro programa. No existe `AGENTS.md` ni `Configuracion/programas.json` en el ZIP original. El AGENTS.md presente en GitHub es documentación de coordinación creada posteriormente.
 
-Estar en el proyecto organizativo «Suite de Programas» **no implica** que una aplicación ya esté integrada en la Suite B.
+- **Arranque:** `INICIAR_SUITE_B.bat` (verifica `node.exe` y ejecuta `servidor.js`).
+- **Servidor:** `servidor.js` (Node.js nativo HTTP/FS/crypto/path/child_process).
+- **Interfaz:** `Interfaz/index.html`, `Interfaz/app.js`, `Interfaz/styles.css` (HTML/CSS/JavaScript sin framework ni recursos remotos).
+- **Configuración:** `Configuracion/LEEME.txt` (la ruta real `Configuracion/programas.json` aparece solo después de vincular herramientas).
+- **Historial:** `CAMBIOS_V0_2.txt`, `CAMBIOS_V0_3.txt`, `CAMBIOS_V0_3_1.txt`, `CAMBIOS_V0_3_2.txt`, `CAMBIOS_V0_3_3.txt`, `CAMBIOS_V0_3_4_PRUEBAS.txt`.
+- **Información de uso/pruebas históricas:** `LEEME_PRIMERO.txt`, `PRUEBAS_Y_LIMITES.txt`.
 
-## 3. Inventario funcional
-
-La V0.3.4 oficial tiene **siete entradas**, según los registros del 11/11/2026.
-
-| Herramienta | Función | Información histórica sobre su versión; requiere verificar integración real |
-| --- | --- | --- |
-| Visualizador / Conversor STL → STEP | Abrir, analizar o convertir archivos 3D STL a STEP | Se ha trabajado con Visor V4.0 en Suite CAD y versiones experimentales posteriores. No asumir versión ejecutada en B sin comprobar configuración. |
-| Vectorizador | Vectorización de imágenes y exportaciones CAD | V2.6 es una referencia oficial histórica del módulo; revisar su instalación actual. |
-| RC Bodywork | Diseño/gestión gráfica de carrocerías RC | V1.12.1 figura como referencia histórica; hubo desarrollo posterior mediante Codex, por lo que la última versión real puede diferir. |
-| Contabilidad Casa | Registro y análisis doméstico | V0.3.11 instalada y V0.3.12 de pruebas en el historial; verificar lo que realmente abre la Suite. |
-| Recambios | Catálogo de recambios RC | V0.2.6 instalada en el historial; comprobar versión y ruta. |
-| Electrical Work | Herramientas de trabajo/esquemas eléctricos | V0.38.3 y modalidad Compacto V0.4 aparecen en el historial; verificar ejecutable enlazado. |
-| Iconos | Conversión de imágenes a iconos de Windows | **V0.1.5**, incorporada y probada desde Suite B V0.3.4. Se inicia como aplicación independiente, no como motor embebido. |
-
-**Importante:** una versión de un módulo registrada en otro chat no demuestra que esa misma versión esté instalada o enlazada actualmente desde B.
-
-## 4. Arquitectura conocida y contrato de integración
-
-La arquitectura descrita en el historial es **lanzador de programas externos**, no una suite monolítica. El lanzador se ejecuta en Windows, presenta la lista gráfica de herramientas y utiliza configuración local para saber qué ejecutar.
+## 3. Arquitectura y flujo de ejecución comprobados en código
 
 ```mermaid
 flowchart TD
-    A["Suite de Programas B<br/>Lanzador gráfico (Node.js, según historial)"]
-    C["Configuracion/programas.json<br/>Rutas y configuración"]
-    A --> C
-    A --> B{"Selección de herramienta"}
-    B --> V["Vectorizador"]
-    B --> S["STL → STEP"]
-    B --> R["RC Bodywork"]
-    B --> CC["Contabilidad Casa"]
-    B --> P["Recambios"]
-    B --> E["Electrical Work"]
-    B --> I["Iconos"]
-    V & S & R & CC & P & E & I --> D["Aplicaciones independientes"]
+  U[Usuario abre INICIAR_SUITE_B.bat] --> N[Node.js ejecuta servidor.js]
+  N --> H[Servidor HTTP 127.0.0.1:puerto libre]
+  H --> W[Navegador: Interfaz/index.html y app.js]
+  W --> A[GET /api/apps: catálogo + rutas configuradas]
+  W --> C{Elige una tarjeta}
+  C --> X[POST /api/explorar: navegar por carpetas]
+  X --> G[POST /api/guardar: registra ruta]
+  C --> O[POST /api/abrir: abrir el archivo vinculado]
+  O --> PS[PowerShell Start-Process en Windows]
+  PS --> T[Herramienta instalada fuera de Suite]
+  G --> J[Configuracion/programas.json local]
 ```
 
-Características registradas:
-- **Carga diferida:** una herramienta se ejecuta cuando el usuario la selecciona, no al iniciar la Suite.
-- **Independencia:** el usuario puede seguir actualizando cada aplicación por su cuenta. Una actualización del motor **no exige necesariamente** actualizar la Suite si la ruta y el archivo de entrada siguen siendo compatibles.
-- **Configuración de rutas:** `Configuracion/programas.json` identifica cómo localizar las aplicaciones. Al cambiar una ruta o ejecutable, revisar este archivo.
-- **Ventanas independientes:** la Suite B es esencialmente un lanzador, diferente de la interfaz integrada de la antigua Suite CAD.
-- **Iconos V0.1.5:** según el historial, se enlaza a su `Iconos.exe` instalado, en lugar de copiar todo su motor dentro del lanzador.
+- `server.listen(0, '127.0.0.1')` usa **puerto efímero** en bucle local.
+- Arranque bajo demanda: `server.js` solo ejecuta `powershellLaunch()` al recibir `/api/abrir`. **No inicia ninguna de las siete herramientas cuando se abre el menú.**
+- Los procesos abiertos son **independientes**: `/api/salir` cierra el servidor del menú, **no** los motores externos.
+- La Suite conserva la ventana del navegador abierta, sin minimizar. Se intenta ordenar el foco mediante funciones nativas de Windows llamadas desde PowerShell. No es garantía para programas lanzados indirectamente (`.bat/.cmd/.lnk`) ni con múltiples procesos.
+- `Interfaz/app.js` solicita `/api/apps` y construye las tarjetas de catálogo; el botón «Vincular» abre el explorador integrado y exige «Guardar ruta» antes de persistir cambios.
+- La tabla `CATALOG` está **codificada estáticamente** en `servidor.js`. `version` es una **etiqueta**, no detección dinámica de la versión instalada.
 
-**No verificado en fuente durante esta sesión:** versión exacta de Node.js, scripts npm, formato JSON, comandos de arranque, gestión de procesos, rutas relativas/absolutas, ficheros concretos de UI, licencias y dependencias.
+### Catálogo exacto codificado
 
-## 5. Contrato de estabilidad y datos
+| ID | Nombre | Etiqueta de versión en código |
+| --- | --- | --- |
+| `visor` | Visualizador STL → STEP | `V4.0 en Suite · R18 referencia` |
+| `vector` | Vectorizador | `V2.6` |
+| `rc` | RC Bodywork | `V1.12.1 · En desarrollo` |
+| `conta` | Contabilidad Casa | `V0.3.11 independiente` |
+| `recambios` | Recambios | `V0.2.6` |
+| `electrical` | Electrical Work | `V0.38.3 · Compacto V0.4 en pruebas` |
+| `iconos` | Iconos | `V0.1.5 · Oficial` |
 
-1. **No modificar los motores** de las herramientas para integrarlas en el lanzador salvo encargo específico y revisión.
-2. **No perder datos:** preservar libros Excel, JSON de compras, fotos, inventarios, diseños, ficheros de proyecto, ajustes y copias de seguridad.
-3. **No sobrescribir configuraciones de máquina** al publicar o actualizar; evitar rutas fijas de un equipo.
-4. **No asumir integración por proximidad:** un programa del proyecto puede seguir siendo independiente sin tener entrada en la Suite.
-5. **No equiparar pruebas con aprobación:** desarrollar, probar, publicar código y aprobar versión oficial son hitos diferentes. Solo el usuario aprueba una versión oficial.
-6. **No crear release/ZIP/etiqueta por cada commit:** publicar una entrega descargable únicamente cuando se solicite.
-7. **No introducir nuevas dependencias, motores o cambios de arquitectura** sin revisión y autorización si la decisión es sensible.
-8. **No subir datos ni secretos al repositorio público.**
+La existencia de estas etiquetas **no garantiza** que ese ejecutable esté enlazado, instalado o probado en el Windows del usuario.
 
-## 6. Flujo de uso, mantenimiento e integración
+## 4. API y configuración
 
-### Uso habitual
+### Rutas
 
-Arrancar la Suite; seleccionar una aplicación; usarla de forma independiente. La Suite no debería cargar innecesariamente todos los motores.
+| Método | Ruta | Cometido |
+| --- | --- | --- |
+| `GET` | `/`, `/index.html`, `/app.js`, `/styles.css` | Cargar recursos estáticos permitidos explícitamente. |
+| `GET` | `/api/apps` | Devolver las siete aplicaciones, ruta configurada y estado de existencia. |
+| `POST` | `/api/explorar` | Navegar por carpetas locales y listar ejecutables/lanzadores. |
+| `POST` | `/api/guardar` | Validar y guardar la ruta de un programa. |
+| `POST` | `/api/desvincular` | Limpiar únicamente la ruta del programa y último lanzamiento. |
+| `POST` | `/api/abrir` | Ejecutar mediante PowerShell en Windows el archivo previamente validado. |
+| `POST` | `/api/salir` | Cerrar el servidor del menú. |
 
-### Actualización de una aplicación existente
+### Formato JSON real
 
-Actualizar/probar primero su propio programa y repositorio; verificar que mantiene el ejecutable o ruta esperados por la Suite; si cambia, revisar `Configuracion/programas.json`; comprobar inicio y salida desde la Suite. La actualización de la aplicación **no es automáticamente una nueva versión aprobada de la Suite**.
+Se genera cuando el usuario vincula por primera vez una herramienta. **Ejemplo ficticio de esquema** (no usarlo como configuración real):
 
-### Alta de una nueva aplicación
+```json
+{
+  "version": 1,
+  "programas": {
+    "visor": "",
+    "vector": "",
+    "rc": "",
+    "conta": "",
+    "recambios": "",
+    "electrical": "",
+    "iconos": ""
+  }
+}
+```
 
-Comprobar el programa independiente, su versión aprobada, instalación Windows, lanzador, rutas y necesidades de datos; añadir una entrada en el catálogo de la Suite y recursos de interfaz pertinentes sin tocar sus motores. Probar lanzamiento, regreso, fallo por ruta no encontrada y estabilidad de los módulos existentes. La integración requiere aprobación del propietario.
+Las rutas se validan como archivo existente con extensión permitida: `.exe`, `.bat`, `.cmd`, `.lnk`, `.py`, `.html`, `.htm`. Se exige Windows para validar y abrir salvo **interruptor de pruebas** `SUITE_TEST_ALLOW_POSIX=1` usado únicamente en entornos de test.
 
-### Recuperación y publicación del código
+La escritura de configuración usa archivo temporal `Configuracion/.programas-<pid>.tmp` y después renombrado atómico; guarda únicamente rutas y un número de versión de esquema. La carpeta debe ser escribible. **Nunca publicar el `programas.json` real**, ya que contiene rutas locales del equipo.
 
-El archivo de referencia a solicitar/recuperar es **`Suite_de_Programas_B_V0_3_4_PRUEBAS_COMPLETA(1).zip`**. Otra IA debe:
+## 5. Seguridad y privacidad
 
-1. Leer primero las instrucciones de proyecto y los `AGENTS.md` del ZIP (si existen).
-2. Inventariar y clasificar los archivos: código del lanzador, interfaz, assets, configuración, dependencias, instalaciones, datos, backups, binarios.
-3. Inspeccionar por secretos, información personal y rutas locales. **No publicar** documentos de contabilidad, datos reales, credenciales ni datos de usuarios.
-4. Verificar licencias antes de redistribuir binarios/componentes ajenos. Separar configuración de ejemplo de configuración local privada.
-5. Subir el código y los recursos propios del lanzador, manteniendo su estructura original. No reconstruirlo a partir de Suite CAD.
-6. Ejecutar verificaciones sintácticas y funcionales posibles; registrar lo no probado. **La prueba final Windows del propietario es diferente de las pruebas automáticas**.
-7. Actualizar este informe con árbol de archivos, dependencias **reales**, comandos exactos, informe de pruebas, número de commit y enlaces.
+**Protecciones verificadas en la fuente:**
 
-## 7. Control de versiones y verificación
+- Acceso HTTP restringido a `127.0.0.1` y comprobación estricta de cabecera `Host`.
+- Token aleatorio de **32 bytes**, transmitido como hexadecimal en el HTML local, y validación de `Origin` y `X-Suite-Token` en POST.
+- Política CSP, `X-Frame-Options: DENY`, `nosniff` y `Cache-Control: no-store`.
+- Lista cerrada de endpoints/recursos; no sirve rutas arbitrarias del sistema como contenido HTTP.
+- Identificadores de programa restringidos al catálogo; rutas con controles/caracteres no válidos rechazadas.
+- Las rutas de ejecución se pasan a PowerShell mediante variable de entorno, **no** interpoladas directamente en el código PowerShell.
+- El menú no copia, modifica ni borra los archivos de los siete programas.
 
-| Elemento | Estado al redactar |
+**Límites:** el explorador integrado puede leer ubicaciones locales que el proceso tenga permiso de consultar; las acciones de abrir ejecutan los archivos de confianza que el usuario haya vinculado. No expongas el servidor ni compartas el token; no vincules fuentes dudosas. El proceso de la Suite debe correr sin privilegios elevados. El ZIP no trae credenciales, libros, bases de datos ni ejecutables de los módulos; no se ha comprobado el contenido de ninguna instalación independiente.
+
+**Revisión de licencias:** no hay `LICENSE` ni dependencias npm en el ZIP; usa Node.js y componentes nativos de Windows. La publicación no otorga por sí misma una licencia de redistribución general.
+
+## 6. Requisitos, ejecución y mantenimiento
+
+- **Plataforma destino:** Windows 10/11.
+- **Runtime:** Node.js instalado y disponible como `node.exe` en PATH. No existe `package.json` ni se requiere `npm install`.
+- **Entradas de la Suite:** `INICIAR_SUITE_B.bat` → `servidor.js` → navegador local.
+- **Navegador:** abre automáticamente la URL local desde PowerShell en Windows; si falla, la consola muestra la URL.
+- **Persistencia de rutas:** `Configuracion/programas.json`. **Realizar copia de seguridad antes de reemplazar carpeta, y no mezclar con la Suite CAD antigua.**
+- **Integración de nuevos programas:** modificar el catálogo y su representación si es necesario, mantener ID estable, validar ruta de arranque, conservar configuración vieja, probar con siete módulos existentes, y distinguir aprobación de prueba.
+- **Actualización de herramientas:** su versión y su instalación son independientes; si se mantiene la ruta vinculada, no hace falta publicar una versión nueva de la Suite.
+
+## 7. Historia resumida y relación con aprobación
+
+| Registro del ZIP | Cambios funcionales |
 | --- | --- |
-| Última versión de la Suite B aprobada conocida | **V0.3.4**, 11/11/2026 |
-| Versión histórica a conservar | V0.3.3 |
-| Última versión del código que esta publicación ha inspeccionado | **Ninguna** (ZIP de B inaccesible aquí) |
-| Última versión del código publicada por esta sesión | **Ninguna**; solo documentos |
-| Pruebas automáticas de la aplicación | **No realizadas** en esta publicación |
-| Pruebas reales Windows de V0.3.4 | Aprobación histórica registrada por el usuario |
-| Estado del repositorio antes de publicar | Vacío, rama `main`, público |
-| Configuración real, dependencias y licencias | Pendientes de auditoría de archivos originales |
+| V0.2 | Diseño compacto y menú lateral reducido. |
+| V0.3 | Intento de selector nativo Windows, reemplazado posteriormente. |
+| V0.3.1 | Explorador integrado en la web para evitar selector nativo bloqueado. |
+| V0.3.2 | Cambios en foco y maximización para abrir apps delante. |
+| V0.3.3 | Evita minimizar el menú para que reaparezca al cerrar la app. |
+| V0.3.4 | Séptima app `iconos`; versiones e indicadores de UI actualizados. |
 
-## 8. Riesgos y pendientes
+V0.3.4 se empaquetó como prueba; el historial posterior del proyecto registra su **aprobación por el propietario**. No se han editado los textos históricos para reflejarla retroactivamente.
 
-- **Prioridad 1:** recuperar el ZIP V0.3.4 exacto; sin él, no se puede afirmar que el repositorio contiene la Suite.
-- **Prioridad 2:** auditar configuración, datos y licencias antes de publicar en repositorio público.
-- **Prioridad 3:** documentar comandos de instalación/ejecución y la estructura real tras inspeccionar código, sin inventar scripts.
-- **Prioridad 4:** comprobar qué versión de cada herramienta enlaza realmente la Suite.
-- **Prioridad 5:** validar uso real en Windows antes de declarar nuevas versiones probadas o aprobadas.
-- **Prioridad 6:** conservar copias recuperables de V0.3.3 y V0.3.4; no hacer push destructivo.
+## 8. Pruebas ejecutadas en esta revisión (Linux)
 
-## 9. Herramientas consideradas
+| Verificación | Resultado | Alcance |
+| --- | --- | --- |
+| ZIP `testzip()` y enumeración | **OK** | 14 archivos, CRC íntegro, SHA-256 registrado. |
+| `node --check servidor.js` | **OK** | Node.js v22.16.0. |
+| `node --check Interfaz/app.js` | **OK** | Node.js v22.16.0. |
+| Pruebas automáticas de servidor | **16 comprobaciones superadas** | HTTP/recursos, catálogo siete apps, sin arranque automático, errores 403/404/400/501, guardar/desvincular, explorador, salida. |
+| Inicio de `.exe`/`.bat` en Windows | **NO probado aquí** | Requiere Windows. |
+| Foco, maximización y retorno al menú | **NO probado aquí** | Requiere aplicaciones y Windows reales. |
+| Renderizado automatizado de Chromium | **Inconcluso** | Intento de captura superó el límite de ejecución; no se declara prueba visual. |
 
-- **GitHub:** publicación de documentación mediante el conector.
-- **Files / Library:** búsqueda del ZIP original V0.3.4; no localizado entre los archivos accesibles de esta sesión.
-- **Node.js:** plataforma indicada en registros del proyecto; **no verificada ejecutando V0.3.4**.
-- **ArtCraft, REA, Godot, Rust:** evaluados por pertinencia conceptual y descartados para esta tarea documental; no es necesario modificar motores, interfaces gráficas ni resolver cómputo CAD. No se presupone que estén instalados/conectados.
+La prueba funcional no es aprobación. El registro histórico del usuario sí recoge una aprobación previa de la **V0.3.4**.
 
-## 10. Criterio de aceptación para dar el repositorio por completo
+## 9. Pendientes y recomendaciones para otra IA
 
-- El **código original** del lanzador V0.3.4 y sus assets se encuentran versionados en `main` (o su rama de desarrollo correspondiente, documentada).
-- Un README basado en archivos reales explica la instalación en Windows y los comandos correctos.
-- No hay archivos personales ni secretos.
-- Las siete entradas están documentadas a partir de la configuración real.
-- Se han ejecutado las pruebas posibles y quedan identificadas las pruebas que deben hacerse en Windows.
-- Se documentan rutas, estructuras y dependencias reales.
-- No se cambia ni se sustituye ninguna versión oficial por iniciativa de la IA.
+1. Clonar el repositorio y leer `AGENTS.md`, `README.md`, este informe y código real antes de actuar.
+2. Confirmar instalación Windows y vigencia de las rutas en `Configuracion/programas.json` **sin publicar sus valores**.
+3. Probar apertura real de las siete herramientas, compatibilidad de rutas `.bat/.lnk`, foco y regreso del menú con dos monitores.
+4. Mantener el código original de V0.3.4 sin alteraciones hasta una petición explícita de modificación.
+5. Si se realizan mejoras, añadir pruebas de regresión y documentar ejecutables/casos de borde y procedimientos de recuperación.
+6. Comprobar si existen desarrollos posteriores en los repositorios específicos de cada herramienta: su historial en otros chats puede estar desactualizado.
+7. Solo el usuario aprueba nuevas versiones oficiales; la subida a GitHub no cambia ese estado.
 
-**Este informe no es un sustituto del código fuente.**
+## 10. Herramientas evaluadas
+
+- **Usadas:** inspección segura del ZIP, análisis manual de código, Node.js v22.16.0 y pruebas HTTP locales, GitHub para publicación.
+- **Chromium:** intento de prueba visual, inconcluso por límite del entorno; no se da por superado.
+- **ArtCraft, REA, Godot, Rust:** no necesarios para reproducir un lanzador Node.js existente sin modificar su arquitectura ni instalar dependencias. No se confirmó acceso efectivo a REA y no se realizaron análisis mediante él.
+
+**Conclusión:** este informe se basa en los **14 archivos originales revisados** y pruebas reales ejecutadas en este entorno. Se preserva la separación de Suite B y Suite CAD, la versión aprobada, los datos locales y la arquitectura modular.

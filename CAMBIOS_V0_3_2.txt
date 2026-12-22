@@ -1,0 +1,33 @@
+SUITE DE PROGRAMAS B V0.3.2 — Foco y primer plano de programas
+
+PROBLEMA CORREGIDO
+- Contabilidad Casa y Recambios podían abrirse DETRÁS de la Suite.
+
+COMPORTAMIENTO NUEVO
+- Al pulsar Abrir programa, Windows inicia el ejecutable como antes.
+- Para .exe, se intenta maximizar y activar su ventana de aplicación.
+- Si el menú de la Suite todavía es la ventana activa, se minimiza esa
+  ventana (y solo esa) para dejar visible la aplicación recién iniciada.
+- Puedes recuperar la Suite desde la barra de tareas o con Alt+Tab.
+- Para archivos .html/.htm no se minimiza el navegador, porque podrían
+  abrirse como pestañas en el propio navegador.
+- Si las APIs de foco de Windows no están disponibles, la apertura normal
+  sigue funcionando; se omite la automatización del foco.
+
+LO QUE NO CAMBIA
+- Diseño compacto V0.2 aprobado.
+- Explorador integrado de V0.3.1.
+- Vinculaciones existentes: Configuracion/programas.json queda intacto.
+- No modifica Contabilidad Casa, Recambios, ni otros programas instalados.
+
+PRUEBAS
+- Sintaxis, endpoints, estructura de archivos y seguridad del servidor,
+  comprobadas en el entorno de desarrollo.
+- El foco y la minimización nativos están PENDIENTES de verificación en Windows.
+
+PARA ACTUALIZAR DESDE V0.3.1
+1. Cierra la Suite y su consola.
+2. Extrae el ZIP de actualización en la carpeta de la Suite V0.3.1.
+3. Sustituye los archivos que lo soliciten.
+4. NO borres ni sustituyas Configuracion/programas.json.
+5. Abre INICIAR_SUITE_B.bat y prueba Contabilidad y Recambios.

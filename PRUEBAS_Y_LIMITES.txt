@@ -1,0 +1,35 @@
+PRUEBAS TECNICAS REALIZADAS — SUITE DE PROGRAMAS B V0.3.1
+=====================================================
+
+Superadas con Node 22 / Chromium automatizado en entorno de desarrollo:
+[OK] Sintaxis servidor.js e Interfaz/app.js.
+[OK] Servicio local inicia en 127.0.0.1 con puerto efimero.
+[OK] Menu y servicio API devuelven las seis aplicaciones del inventario.
+[OK] Host ajeno rechazado con HTTP 403.
+[OK] Acciones sin cabecera de token y origen rechazadas con HTTP 403.
+[OK] Rutas desconocidas rechazadas.
+[OK] Accion abrir en plataforma no Windows rechazado.
+[OK] Guardado, lectura y desvinculacion de rutas en prueba con archivo
+     temporal inocuo; el archivo apuntado no se modifica.
+[OK] Interfaz muestra seis tarjetas, abre el dialogo y se puede cerrar,
+     sin errores JavaScript en renderizado automatizado (fetch simulado).
+[OK] Suite CAD V0.4 y programas originales no se han alterado.
+
+NOVEDAD V0.3.1 - PRUEBA DEL SELECTOR
+[OK] El nuevo endpoint exige origen local y token CSRF para solicitar el selector.
+[OK] La interfaz de Vincular incluye el botón Buscar... junto al campo de ruta.
+[OK] Prueba simulada: selección rellena el campo sin guardar ni ejecutar.
+[OK] Prueba simulada: cancelar conserva la ruta previamente escrita.
+[CORREGIDO V0.3.1] Eliminada la ventana nativa OpenFileDialog; buscar utiliza un explorador integrado.
+[PENDIENTE] Comprobar la navegación del explorador integrado en Windows real.
+
+PENDIENTES POR LIMITACION DE PLATAFORMA
+- Inicio de ejecutables, archivos BAT y accesos directos en Windows real.
+- Validacion de la solicitud de ventana maximizada para cada programa concreto.
+- Prueba de configuracion con rutas personales de aplicaciones instaladas.
+- Confirmar comportamiento con dos monitores y varios programas abiertos.
+
+La captura de vista previa se ha renderizado con los metadatos del inventario
+pero con el servicio de estado simulado para no ejecutar aplicaciones reales.
+
+[VERIFICADO V0.3.1] Navegación de carpetas, selección de archivo, filtro de extensiones, guardar y cancelar; API de carpetas probada.

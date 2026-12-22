@@ -1,0 +1,4 @@
+Aqui se creara programas.json la primera vez que vincules un programa.
+Se guardan SOLO rutas de acceso a ejecutables/lanzadores locales.
+Nunca se guardan datos de Contabilidad, proyectos, fotos ni contraseñas.
+Si borras programas.json, solamente se pierden los enlaces: no se desinstala ningun programa.

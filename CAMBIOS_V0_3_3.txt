@@ -1,0 +1,37 @@
+SUITE DE PROGRAMAS B V0.3.3 — REGRESO AL MENÚ
+
+PROBLEMA DETECTADO EN V0.3.2
+- V0.3.2 podía minimizar el navegador de la Suite para mostrar la aplicación.
+- Al cerrar la aplicación, nadie restauraba la ventana minimizada.
+- Por eso el menú no reaparecía correctamente.
+
+CAMBIO
+- La Suite NO se minimiza al abrir programas.
+- Cuando Windows identifica la ventana abierta, la sitúa delante del menú
+  y coloca la Suite inmediatamente detrás en el orden de ventanas.
+- Al cerrar el programa, el menú debería reaparecer naturalmente al quedar
+  la ventana de la Suite abierta (sin necesidad de restaurarla).
+- Para lanzadores indirectos .bat/.cmd/.lnk y aplicaciones con múltiples
+  procesos, el comportamiento exacto depende de Windows. Si no se identifica
+  la ventana del programa, el menú se baja en el orden de ventanas, pero
+  nunca se minimiza.
+- Los documentos .html/.htm se abren sin alterar el foco ni el navegador.
+
+SE CONSERVA
+- Diseño compacto de V0.2, sin cambios visuales.
+- Explorador integrado V0.3.1.
+- Vinculaciones existentes: Configuracion/programas.json NO se incluye.
+- Todos los motores originales, datos y programas instalados.
+
+PRUEBA EN WINDOWS (PENDIENTE)
+1. Abre Contabilidad Casa desde la Suite y comprueba que aparece delante.
+2. Cierra Contabilidad Casa; la Suite debe quedar visible otra vez.
+3. Repite con Recambios. Si no reaparece, verifica si la ventana de la
+   Suite está detrás de otra aplicación mediante Alt+Tab y comunícanoslo.
+
+ACTUALIZACIÓN DESDE V0.3.2
+1. Cierra la Suite y su consola.
+2. Extrae este parche directamente dentro de la carpeta actual de la Suite.
+3. Acepta sustituir los archivos existentes.
+4. No borres la carpeta Configuracion.
+5. Vuelve a ejecutar INICIAR_SUITE_B.bat.

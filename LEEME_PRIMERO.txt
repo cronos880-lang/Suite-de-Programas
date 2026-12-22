@@ -1,0 +1,115 @@
+SUITE DE PROGRAMAS — OPCIÓN B — V0.3.4 PRUEBAS (LANZADOR REAL)
+=======================================================
+
+HISTORIAL V0.3.3
+- Al abrir un programa, la Suite permanece abierta sin minimizarse.
+- La ventana del programa se sitúa delante del menú cuando Windows lo permite.
+- Al cerrar el programa, el menú puede reaparecer directamente.
+- Las vinculaciones previas se mantienen.
+- El explorador integrado de V0.3.1 se conserva.
+
+HISTORIAL V0.3.1
+- El botón Buscar... de la ventana Vincular/Cambiar ruta abre el explorador
+  integrado en la Suite para seleccionar el archivo de inicio de cada aplicación.
+- La selección no guarda cambios hasta pulsar Guardar ruta.
+- Se mantiene el diseño compacto aprobado de V0.2 y la vinculación manual.
+
+NOVEDAD V0.3.4 (PRUEBAS)
+- Añadida una séptima tarjeta: Iconos V0.1.5 oficial.
+- La nueva tarjeta se vincula manualmente al Iconos.exe instalado en Windows.
+- No se incorporan binarios, iconos de muestra ni archivos de datos de Iconos.
+- Se conservan las seis tarjetas y la lógica original de arranque.
+- Antes de sustituir la carpeta de la Suite, guardar Configuracion/programas.json.
+- Esta V0.3.4 es una edición de pruebas, NO versión oficial.
+
+QUÉ ES
+- Lanzador para las siete aplicaciones en ventanas independientes, con interfaz compacta.
+- NO contiene ni modifica los programas que ya tienes instalados.
+- Cada tarjeta permite asociar la ruta del ejecutable o del BAT de una aplicación.
+- Al pulsar Abrir programa, Windows inicia esa aplicación en una ventana independiente.
+- Se solicita ventana maximizada si el programa lo admite. Cada aplicación puede
+  controlar sus ventanas internamente: NO se garantiza maximización en todos los casos.
+- La Suite NO cierra aplicaciones cuando se cierra el menú. Guarda tus trabajos
+  desde cada programa y ciérralos allí cuando quieras.
+
+REQUISITO
+- Windows 10/11, Node.js instalado. Ya tienes Node.js v24 instalado según nuestra prueba.
+- NO se usa npm install, ni descargas automáticas, ni permisos de administrador.
+
+COMO INICIAR
+1. Extrae el ZIP en una carpeta nueva. No lo mezcles con Suite CAD V0.4.
+2. Haz doble clic en INICIAR_SUITE_B.bat.
+3. La ventana de comandos debe permanecer abierta mientras uses el menú.
+4. El navegador abrirá el menú automáticamente; si no se abre, copia la URL local
+   (http://127.0.0.1:PUERTO) que aparecerá en esa ventana de comandos.
+
+COMO VINCULAR LAS APLICACIONES
+1. En la tarjeta del programa, pulsa Vincular.
+2. Pulsa Buscar... y selecciona el ejecutable o lanzador en el explorador integrado.
+3. La ruta seleccionada aparecerá en el campo; pulsa Guardar ruta para vincularlo.
+   Si lo prefieres, también puedes escribir o pegar la ruta manualmente.
+4. Ahora pulsa Abrir programa. La apertura es independiente del navegador.
+5. Puedes abrir varios programas y usar los dos monitores.
+
+EXTENSIONES ACEPTADAS
+.exe, .bat, .cmd, .lnk, .py, .html, .htm
+El archivo tiene que existir. Para scripts .py se requiere Python instalado.
+Si tienes un acceso directo del escritorio, puedes usar directamente su archivo
+.lnk. Si una aplicación necesita argumentos especiales, utiliza su BAT original.
+
+IMPORTANTE PARA TUS VERSIONES
+- Visualizador: puedes apuntar al arranque de V4.0 que conserves o a otra versión,
+  pero no se actualiza automáticamente a R18.
+- Vectorizador: V2.6.
+- Contabilidad: usa preferentemente el programa independiente que ya empleas
+  (V0.3.1.11); NO copies Cuentas.xlsx desde la Suite antigua.
+- RC Bodywork: V1.12.1, en desarrollo.
+- Recambios: V0.2.6 instalado, selecciona el .exe o su acceso directo.
+- Electrical Work: V0.3.18.3 funcional (no sustituir por Compacto V0.4 sin autorización).
+
+SEGURIDAD Y DATOS
+- El menú escucha solo en 127.0.0.1 en un puerto libre y exige token+origen
+  para ejecutar acciones. No publica un servicio en Internet.
+- Las rutas se guardan en Configuracion/programas.json, en la carpeta de la Suite.
+- No guarda contraseñas, proyectos, fotos, libros de contabilidad ni datos internos.
+- Desvincular solo borra la ruta almacenada: no desinstala, no borra archivos.
+- Ninguna aplicación se abre ni se instala automáticamente.
+- Todos los motores existentes siguen siendo independientes y sin modificaciones.
+- El menú puede lanzar el archivo que selecciones, así que vincula UNICAMENTE
+  programas tuyos y en los que confíes. No selecciones archivos de fuentes dudosas.
+
+ESTADO DE DESARROLLO
+- Es una primera prueba funcional de lanzamiento y navegación reales.
+- Validado en este entorno: sintaxis de Node.js, rutas/API en modo lectura,
+  bloqueo de acciones ajenas y rechazo de rutas inexistentes.
+- Pendiente: comprobación de la apertura y maximización reales en tu Windows.
+- No modifica Suite CAD V0.4, que permanece separada y recuperable.
+
+NUEVO EN V0.3.1: SELECCIÓN CON EXPLORADOR
+---------------------------------------
+- Abre la Suite en Windows y pulsa Vincular / Cambiar ruta.
+- Pulsa Buscar... para abrir el explorador de carpetas integrado (sin abrir ventanas externas).
+- Elige un .exe, .bat, .cmd, .lnk, .py o .html y pulsa Abrir.
+- Comprueba la ruta y pulsa Guardar ruta. La selección por sí sola no ejecuta el programa.
+- Si cancelas el explorador, la ruta que tenías guardada permanece sin cambios.
+- La ruta también puede introducirse manualmente, como en V0.2.
+- Si actualizas desde V0.2, copia el parche sobre la carpeta de V0.2, sin sustituir
+  ni borrar la carpeta Configuracion (guarda los vínculos ya establecidos).
+NOTA: El explorador se abre dentro de la Suite, sin ventanas adicionales de Windows.
+
+ACTUALIZACIÓN DE V0.3.3
+- La Suite ya no se minimiza; permanece debajo de la ventana del programa.
+- Al cerrar la aplicación, el menú debe quedar visible sin restauración manual.
+- Con lanzadores indirectos y múltiples ventanas, la ordenación depende de Windows.
+- La prueba definitiva se realiza en tu Windows.
+
+INTEGRACIÓN ICONOS V0.1.5 EN V0.3.4 (PRUEBAS)
+- No desinstales ni reinstales Iconos: usa la instalación independiente existente.
+- En la tarjeta Iconos, pulsa Vincular > Buscar, selecciona Iconos.exe y guarda la ruta.
+- Ruta habitual (puede variar): %LOCALAPPDATA%\Programs\Iconos\Iconos.exe
+- El vínculo queda en Configuracion/programas.json, igual que las otras aplicaciones.
+- Para actualizar una Suite B existente, conserva esa carpeta Configuracion íntegra.
+- No copiar el ejecutable de Iconos a la Suite ni vincular el instalador Setup.
+- Actualizaciones de Iconos sobre la misma ubicación mantienen el vínculo, si la ruta no cambia.
+- Si se mueve Iconos, utiliza Cambiar ruta sin modificar los otros vínculos.
+- Pruebas Windows pendientes: abrir y cerrar Iconos, volver a Suite, comprobar seis módulos y rutas conservadas.
