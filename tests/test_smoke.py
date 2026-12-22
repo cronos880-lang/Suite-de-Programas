@@ -1,5 +1,5 @@
 import subprocess,os,re,time,urllib.request,urllib.error,json,shutil,tempfile,pathlib
-SOURCE=pathlib.Path('/mnt/data/suite_repo_review')
+SOURCE=pathlib.Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='suite_b_test_') as tmp:
   root=pathlib.Path(tmp)/'Suite'
   shutil.copytree(SOURCE,root)
